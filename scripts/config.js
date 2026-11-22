@@ -218,6 +218,10 @@ export const COPY = {
   mailtoSubject: {
     b2b: "Terminal Data - Free Business Triage",
     b2c: "Terminal Data - Free Personal Checkup"
+  },
+  ctaMailto: {
+    b2b: "mailto:hello@terminaldata.idaho?subject=Terminal%20Data%20-%20Free%20Business%20Triage",
+    b2c: "mailto:hello@terminaldata.idaho?subject=Terminal%20Data%20-%20Free%20Personal%20Checkup"
   }
 };
 

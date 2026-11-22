@@ -155,4 +155,14 @@ export function initInteractions(bootSequenceFn, onBootReady) {
   // On init: load saved mode and apply copy
   loadSavedMode();
   swapCopy();
+
+  // Wire up mailto link with dynamic href from config
+  const mailtoLink = document.getElementById('mailto-link');
+  if (mailtoLink && COPY?.ctaMailto) {
+    const mode = getMode();
+    const mailtoUrl = COPY.ctaMailto[mode];
+    if (mailtoUrl) {
+      mailtoLink.href = mailtoUrl;
+    }
+  }
 }

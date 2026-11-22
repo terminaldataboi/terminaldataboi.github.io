@@ -107,3 +107,15 @@ body.dark-mode .scanline-overlay {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Card Hover Animations */
+.card,
+.pricing-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.pricing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--crt-glow);
+}

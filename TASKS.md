@@ -1,0 +1,17 @@
+# Terminal Data — Landing Page Tasks
+
+## Active Tasks
+
+- [ ] **Content refinement** — tweak the copy, adjust the CTA, improve the comparison matrix
+- [ ] **Visual polish** — adjust spacing, colors, animations, responsive behavior
+- [ ] **Feature work** — add a contact form, testimonials, FAQ section, pricing
+- [ ] **Something else** — tell me what's on your mind
+
+## Status
+
+| # | Task | Status | Last Updated |
+|---|------|--------|--------------|
+| 1 | Content refinement | pending | 2026-11-22 |
+| 2 | Visual polish | pending | 2026-11-22 |
+| 3 | Feature work | pending | 2026-11-22 |
+| 4 | Something else | pending | 2026-11-22 |
