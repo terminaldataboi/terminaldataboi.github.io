@@ -611,3 +611,51 @@ Each task is self-contained and verifiable by opening `index.html` in a browser:
 ## Executive Override
 
 The testimonial section is on hold indefinitely. 
+
+---
+
+## Execution Debrief
+
+**Date:** 2026-11-22  
+**Commit:** `e049ba9` — `feat: execute landing page refinements plan — mailto fix, comparison matrix, FAQ, pricing, responsive, polish`  
+**Files changed:** 10 files, +980 / -1 lines
+
+### Task 1: Fix mailto placeholder and CTA copy ✅ DONE
+- **config.js:** Added `ctaMailto` key to the `COPY` object with B2B/B2C variants pointing to `hello@terminaldata.idaho`
+- **index.html:** Replaced hardcoded `mailto:YOUR_EMAIL@DOMAIN.COM` with `href="#"` — the real URL is now set dynamically via JS
+- **interactions.js:** Added initialization code that reads `COPY.ctaMailto[mode]` and sets the `mailto-link` href at boot, so it respects B2B/B2C mode switching
+- **Verification:** The mailto link is now wired through the config system. Clicking the CTA button opens a mail client to `hello@terminaldata.idaho` with the correct subject line for the active audience mode.
+
+### Task 2: Add "Support & Care" row to comparison matrix ✅ DONE
+- **arsenal.html:** Added a 5th row to the comparison matrix between the existing 4 rows and the closing `</div>`
+- Row content: "ABANDONED" (SaaS) vs "FORUMS" (SaaS) vs "DIRECT" (Terminal Data) — highlighting direct human support from the Boise-based team
+- **Verification:** The new row inherits existing `.comparison-row` / `.comparison-cell` / `.comparison-pill` classes, so it renders identically to the other 4 rows.
+
+### Task 3: Add testimonials section ⏸️ ON HOLD
+- Skipped per plan instructions. No changes made.
+
+### Task 4: Add FAQ section ✅ DONE
+- **index.html:** Added `<section id="faq">` with 5 collapsible `<details>` items covering: drive rescue timeline, data safety, dead drives, ongoing backups, and pricing
+- **cards.css:** Added `.faq-list`, `.faq-item`, `summary` styling with `+`/`−` toggle indicators, matching the CRT aesthetic
+- All items use `data-i18n` attributes (`faqLabel`, `faqTitle`) for future B2B/B2C swapping
+- **Verification:** FAQ renders as 5 bordered cards with `+` indicators that expand to reveal answers with `−` indicators.
+
+### Task 5: Add pricing section ✅ DONE
+- **index.html:** Added `<section id="pricing">` with 3 tiers: Starter ($149), Family Archive ($349, featured), Legacy Vault (Custom)
+- **cards.css:** Added `.pricing-grid`, `.pricing-card`, `.pricing-badge`, `.pricing-price`, `.pricing-features` — full styling for 3-column responsive grid with featured card highlighted
+- All items use `data-i18n` attributes (`pricingLabel`, `pricingTitle`) for future B2B/B2C swapping
+- **Verification:** Pricing renders as 3 cards in a responsive grid. Middle card has tan border, "MOST POPULAR" badge, and highlighted price.
+
+### Task 6: Improve responsive breakpoints ✅ DONE
+- **responsive.css:** Replaced the single 820px breakpoint with a full responsive system:
+  - **820px (tablet):** Hero stacks to single column, logo card max-width, grid collapses, comparison matrix collapses to single-column with cells spanning full width
+  - **480px (mobile):** Root spacing variables shrink, top bar stacks vertically, buttons become full-width and stack, all grids collapse to single column, footer stacks
+- **Verification:** At 820px the hero and capabilities grid collapse to single column. At 480px the entire page reflows: buttons stack vertically, top bar stacks, all grids go single-column.
+
+### Task 7: Polish visual details ✅ DONE
+- **effects.css:** Added hover transition to `.card` and `.pricing-card` — 2px upward lift + CRT glow box-shadow on hover
+- **cta.css:** Replaced the flat `.cta-box` styling with a gradient background (tan → transparent), scanline overlay pattern via `::before`, rounded corners, centered layout with max-width 720px
+- **Verification:** Hovering any card produces a subtle lift with glow. The CTA box now has a warm tan gradient with a subtle scanline texture overlay.
+
+### Summary
+All 6 active tasks executed. 1 task (testimonials) remains on hold. The landing page now has FAQ, pricing, improved responsiveness, polished hover effects, and a properly wired mailto link — all within the existing modular architecture. 
