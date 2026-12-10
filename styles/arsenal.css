@@ -141,20 +141,17 @@ body.dark-mode .comparison-cell:nth-child(3) {
   box-shadow: 0 4px 20px rgba(18, 19, 22, 0.06);
 }
 
-/* Instrument specialist icons (task-github-landing-page-13) — cream label plate.
-   The pixel-art icons are dark-steel with black outlines (legible on light grounds,
-   per brand audit); the plate keeps them crisp on the dark slate card in BOTH
-   themes — so the cream is deliberate, NOT a theme variable. image-rendering keeps
-   the pixel grid hard-edged at display size. */
+/* Instrument specialist icons (task-github-landing-page-13; plate treatment
+   superseded by owner ruling 2026-12-10, post-close amendment) — icons overlay
+   the dark slate card directly, no background plate. The transparent wrapper box
+   keeps a uniform 72px rhythm across the grid; image-rendering keeps the pixel
+   grid hard-edged at display size. */
 .instrument-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 72px;
   height: 72px;
-  background: #FBFAF5;
-  border: 1px solid rgba(16, 15, 20, 0.28);
-  border-radius: 2px;
   margin-bottom: var(--space-sm);
 }
 

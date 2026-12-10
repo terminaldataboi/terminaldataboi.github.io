@@ -4,7 +4,7 @@
 // and B2B/B2C audience mode toggle with copy swapping.
 // ===========================================================================
 
-import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, prefersReducedMotion, buildMailto, loadSavedTheme, saveTheme } from "./config.js";
+import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, buildMailto, loadSavedTheme, saveTheme } from "./config.js";
 import { ARSENAL_COPY } from "./arsenal-copy.js";
 import { triggerGlitch, isCurrentlyBooting } from "./boot-sequence.js";
 
@@ -91,7 +91,6 @@ function toggleAudienceMode() {
 export function initInteractions() {
   const card = document.getElementById("logo-card");
   const btnTheme = document.getElementById("btn-theme");
-  const scanlineOverlay = document.getElementById("scanline-overlay");
 
   // 3D tilt on mouse move
   card.addEventListener("mousemove", (e) => {
@@ -132,14 +131,6 @@ export function initInteractions() {
     triggerGlitch(200);
     showToast(isDarkMode ? TOAST_MESSAGES.darkMode : TOAST_MESSAGES.lightMode);
   });
-
-  // Scanlines overlay — the effect stays (task-github-landing-page-07 default:
-  // on, except reduced-motion visitors). The Scanlines + Replay buttons were
-  // removed per task-github-landing-page-12, so the -09 saved-preference
-  // override went with them; boot still plays on load (main.js).
-  if (prefersReducedMotion()) {
-    scanlineOverlay.classList.add("hidden-scanlines");
-  }
 
   // Audience mode toggle (B2B / B2C)
   const btnAudience = document.getElementById("btn-audience");
