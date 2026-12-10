@@ -131,15 +131,28 @@ export function onMotionPreferenceChange(callback) {
 }
 
 // ===========================================================================
-// Contact — single source for the contact address + subject prefix.
-// Owner ruling 2026-12-10 (task-github-landing-page-03): JS-composed mailto
-// form — zero third parties; the message is composed in the visitor's own
-// mail client. (Note for task-github-landing-page-09: fold these together
-// with the mailto dictionaries into one source of truth.)
+// Contact + Mailto — single source of truth (task-github-landing-page-09 /
+// audit L4). Owner ruling 2026-12-10 (task-github-landing-page-03):
+// JS-composed mailto form — zero third parties; the message is composed in
+// the visitor's own mail client. One address (CONTACT_EMAIL) + one subject
+// dictionary + one builder; both pages' CTA href and the audience toggle's
+// swap go through buildMailto(). The retired duplicate dictionaries
+// (COPY.mailtoSubject, COPY.ctaMailto, ARSENAL_COPY.arsenalCtaMailtoSubject)
+// are exactly how bug H1 (placeholder address surviving the toggle) hid.
 // ===========================================================================
 
 export const CONTACT_EMAIL = "terminal.data.boi@gmail.com";
 export const CONTACT_SUBJECT_PREFIX = "Terminal Data - ";
+
+export const MAILTO_SUBJECTS = {
+  b2b: "Terminal Data - Free Business Triage",
+  b2c: "Terminal Data - Free Personal Checkup"
+};
+
+export function buildMailto(mode) {
+  const subject = MAILTO_SUBJECTS[mode] || MAILTO_SUBJECTS.b2c;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
 
 export const SVG_CONFIG = {
   wordmark: { pxW: 1.95, pxH: 2.05, letterGap: 2.2, startX: 2.2, startY: 49.2 },
@@ -150,10 +163,36 @@ export const SVG_CONFIG = {
 };
 
 // ===========================================================================
+// Storage guards (task-github-landing-page-09 / audit M4)
+// Strict privacy contexts (Safari private browsing historically) throw on
+// storage property access and/or setItem; unguarded calls killed the
+// audience toggle with an uncaught error. Every storage read/write goes
+// through these helpers and degrades silently (session-only behavior).
+// ===========================================================================
+
+export function storageGet(area, key) {
+  try {
+    return window[area].getItem(key);
+  } catch (_) {
+    return null;
+  }
+}
+
+export function storageSet(area, key, value) {
+  try {
+    window[area].setItem(key, value);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+// ===========================================================================
 // Audience Mode Toggle (B2B / B2C)
 // ===========================================================================
 
 let currentMode = "b2c"; // default to consumer/family mode
+const AUDIENCE_STORAGE_KEY = "terminal-audience";
 
 export function getMode() {
   return currentMode;
@@ -166,8 +205,8 @@ export function setMode(mode) {
   if (window.location.hash !== `#${mode}`) {
     history.replaceState(null, "", `#${mode}`);
   }
-  // Persist in sessionStorage for same-session recall
-  sessionStorage.setItem("terminal-audience", mode);
+  // Persist in sessionStorage for same-session recall (guarded — audit M4)
+  storageSet("sessionStorage", AUDIENCE_STORAGE_KEY, mode);
 }
 
 export function loadSavedMode() {
@@ -177,10 +216,38 @@ export function loadSavedMode() {
     currentMode = hash;
     return;
   }
-  const stored = sessionStorage.getItem("terminal-audience");
+  const stored = storageGet("sessionStorage", AUDIENCE_STORAGE_KEY);
   if (stored === "b2b" || stored === "b2c") {
     currentMode = stored;
   }
+}
+
+// ===========================================================================
+// Theme + scanline persistence (task-github-landing-page-09 / audit L5)
+// Audience mode is a per-session context (sessionStorage); theme and
+// scanlines are standing preferences, so they persist in localStorage and
+// survive reloads AND revisits. Both go through the guarded helpers above.
+// ===========================================================================
+
+const THEME_STORAGE_KEY = "terminal-theme";
+const SCANLINES_STORAGE_KEY = "terminal-scanlines";
+
+export function loadSavedTheme() {
+  const saved = storageGet("localStorage", THEME_STORAGE_KEY);
+  return saved === "dark" || saved === "light" ? saved : null;
+}
+
+export function saveTheme(isDark) {
+  storageSet("localStorage", THEME_STORAGE_KEY, isDark ? "dark" : "light");
+}
+
+export function loadSavedScanlines() {
+  const saved = storageGet("localStorage", SCANLINES_STORAGE_KEY);
+  return saved === "on" || saved === "off" ? saved : null;
+}
+
+export function saveScanlines(enabled) {
+  storageSet("localStorage", SCANLINES_STORAGE_KEY, enabled ? "on" : "off");
 }
 
 // ===========================================================================
@@ -249,14 +316,10 @@ export const COPY = {
     b2b: "Not sure what is sitting on your old drives or how to structure a growing archive? We will map out your current storage footprint, identify silent data-rot risks, and hand you a plain-English action plan.",
     b2c: "Not sure what is trapped on a drawer full of old hard drives or laptops? We will review what you have, flag any failing drives before memories are lost, and give you a simple plan to get everything organized."
   },
-  mailtoSubject: {
-    b2b: "Terminal Data - Free Business Triage",
-    b2c: "Terminal Data - Free Personal Checkup"
-  },
-  ctaMailto: {
-    b2b: "mailto:terminal.data.boi@gmail.com?subject=Terminal%20Data%20-%20Free%20Business%20Triage",
-    b2c: "mailto:terminal.data.boi@gmail.com?subject=Terminal%20Data%20-%20Free%20Personal%20Checkup"
-  },
+  // NOTE (task-github-landing-page-09 / audit L4): mailtoSubject + ctaMailto
+  // retired — the single source of truth is CONTACT_EMAIL + MAILTO_SUBJECTS +
+  // buildMailto() above. Both pages consumed identical subjects; the triplicated
+  // dictionaries are how bug H1 (placeholder address surviving the toggle) hid.
   // Contact form (task-github-landing-page-03) — labels, placeholders,
   // validation messages, and status/fallback copy.
   cfNameLabel: {

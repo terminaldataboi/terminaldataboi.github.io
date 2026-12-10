@@ -16,11 +16,11 @@ import { readFileSync } from "node:fs";
 import { COPY } from "./config.js";
 import { ARSENAL_COPY } from "./arsenal-copy.js";
 
-// Keys consumed programmatically (swapCopy mailto logic / init wiring /
-// contact-form.js validation + status), not via data-i18n attributes —
-// exempt from the dead-key check.
+// Keys consumed programmatically (contact-form.js validation + status), not
+// via data-i18n attributes — exempt from the dead-key check. (The mailto
+// subject/key entries were retired in task-github-landing-page-09 / audit L4:
+// mailto URLs now come from config.js buildMailto(), not from dictionaries.)
 const JS_CONSUMED = new Set([
-  "mailtoSubject", "ctaMailto", "arsenalCtaMailtoSubject",
   "cfErrName", "cfErrEmail", "cfErrMsg", "cfStatus"
 ]);
 

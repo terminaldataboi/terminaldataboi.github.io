@@ -19,6 +19,21 @@ function schedule(fn, delay) {
   return id;
 }
 
+// Glitch visual-state reset (task-github-landing-page-09 / audit L7): glitch
+// timers are now tracked by clearBootTimers(), so a replay that interrupts a
+// glitch cancels its cleanup timers — the visual state gets an explicit reset
+// here so no filter/class/dx offset can stick.
+function resetGlitchState() {
+  const svg = document.getElementById("terminal-svg");
+  const rShift = document.getElementById("glitch-r");
+  const bShift = document.getElementById("glitch-b");
+  if (!svg || !rShift || !bShift) return;
+  svg.classList.remove("glitch-active");
+  svg.removeAttribute("filter");
+  rShift.setAttribute("dx", "0");
+  bShift.setAttribute("dx", "0");
+}
+
 export function triggerGlitch(duration = 260) {
   // Reduced motion (task-github-landing-page-07 / audit M2): the glitch is
   // pure motion (RGB split + translate) — skip it entirely, no flash.
@@ -36,12 +51,14 @@ export function triggerGlitch(duration = 260) {
   rShift.setAttribute("dx", "1.4");
   bShift.setAttribute("dx", "-1.4");
 
-  setTimeout(() => {
+  // Tracked timers (task-github-landing-page-09 / audit L7): were raw
+  // setTimeouts orphaned by clearBootTimers() on rapid replay.
+  schedule(() => {
     rShift.setAttribute("dx", "-0.8");
     bShift.setAttribute("dx", "0.8");
   }, duration * 0.45);
 
-  setTimeout(() => {
+  schedule(() => {
     svg.removeAttribute("filter");
     rShift.setAttribute("dx", "0");
     bShift.setAttribute("dx", "0");
@@ -51,6 +68,7 @@ export function triggerGlitch(duration = 260) {
 
 export function playBootSequence(onReady) {
   clearBootTimers();
+  resetGlitchState(); // cancel any in-flight glitch visual state (audit L7)
   isBooting = true;
 
   const telemetry = document.getElementById("telemetry-text");

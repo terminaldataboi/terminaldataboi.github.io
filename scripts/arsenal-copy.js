@@ -296,9 +296,8 @@ export const ARSENAL_COPY = {
   arsenalCtaBtn: {
     b2b: "Request Consultation via Email",
     b2c: "Request Consultation via Email"
-  },
-  arsenalCtaMailtoSubject: {
-    b2b: "Terminal Data - Free Business Triage",
-    b2c: "Terminal Data - Free Personal Checkup"
   }
+  // NOTE (task-github-landing-page-09 / audit L4): arsenalCtaMailtoSubject
+  // retired — identical to COPY.mailtoSubject on both pages. Single source of
+  // truth: config.js CONTACT_EMAIL + MAILTO_SUBJECTS + buildMailto().
 };

@@ -5,7 +5,7 @@
 // Receives playBootSequence as a dependency-injected callback.
 // ===========================================================================
 
-import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, prefersReducedMotion } from "./config.js";
+import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, prefersReducedMotion, buildMailto, loadSavedTheme, saveTheme, loadSavedScanlines, saveScanlines } from "./config.js";
 import { ARSENAL_COPY } from "./arsenal-copy.js";
 import { triggerGlitch, isCurrentlyBooting } from "./boot-sequence.js";
 
@@ -65,15 +65,12 @@ function swapCopy() {
     }
   });
 
-  // Mailto link subject line swap
+  // Mailto link — single source of truth (task-github-landing-page-09 /
+  // audit L4): buildMailto() from config.js. Both pages share one subject
+  // dictionary; no page-specific branch, no literal address in this file.
   const mailtoLink = document.getElementById("mailto-link");
   if (mailtoLink) {
-    const mailtoDict = isArsenal ? arsenalDict : baseDict;
-    const mailtoKey = isArsenal ? "arsenalCtaMailtoSubject" : "mailtoSubject";
-    if (mailtoDict[mailtoKey] && mailtoDict[mailtoKey][mode]) {
-      const encoded = encodeURIComponent(mailtoDict[mailtoKey][mode]);
-      mailtoLink.href = `mailto:terminal.data.boi@gmail.com?subject=${encoded}`;
-    }
+    mailtoLink.href = buildMailto(mode);
   }
 
   // Update toggle button label
@@ -135,28 +132,43 @@ export function initInteractions(bootSequenceFn, onBootReady) {
     showToast(TOAST_MESSAGES.reboot);
   });
 
-  // Theme toggle — aria-pressed reflects dark-mode state (task-github-landing-page-07)
+  // Theme toggle — aria-pressed reflects dark-mode state (task-github-landing-page-07).
+  // Saved preference wins on load (task-github-landing-page-09 / audit L5).
+  if (loadSavedTheme() === "dark") {
+    isDarkMode = true;
+    document.body.classList.add("dark-mode");
+  }
+  btnTheme.textContent = isDarkMode ? "Light Studio" : "Dark CRT";
   btnTheme.setAttribute("aria-pressed", String(isDarkMode));
+  if (isDarkMode) applyThemeColors();
   btnTheme.addEventListener("click", () => {
     isDarkMode = !isDarkMode;
     document.body.classList.toggle("dark-mode", isDarkMode);
     btnTheme.textContent = isDarkMode ? "Light Studio" : "Dark CRT";
     btnTheme.setAttribute("aria-pressed", String(isDarkMode));
+    saveTheme(isDarkMode);
     applyThemeColors();
     triggerGlitch(200);
     showToast(isDarkMode ? TOAST_MESSAGES.darkMode : TOAST_MESSAGES.lightMode);
   });
 
-  // Scanlines toggle — aria-pressed reflects on/off state (task-github-landing-page-07)
+  // Scanlines toggle — aria-pressed reflects on/off state (task-github-landing-page-07).
+  // A saved preference overrides the reduced-motion default when present
+  // (task-github-landing-page-09 / audit L5); the toggle stays functional either way.
+  const savedScanlines = loadSavedScanlines();
+  if (savedScanlines !== null) {
+    scanlinesEnabled = savedScanlines === "on";
+  }
   const applyScanlines = () => {
     scanlineOverlay.classList.toggle("hidden-scanlines", !scanlinesEnabled);
     btnScanlines.textContent = scanlinesEnabled ? "Scanlines: On" : "Scanlines: Off";
     btnScanlines.setAttribute("aria-pressed", String(scanlinesEnabled));
   };
-  applyScanlines(); // sync initial state (reduced motion may have defaulted it off)
+  applyScanlines(); // sync initial state (saved pref, else reduced-motion default)
   btnScanlines.addEventListener("click", () => {
     scanlinesEnabled = !scanlinesEnabled;
     applyScanlines();
+    saveScanlines(scanlinesEnabled);
   });
 
   // Audience mode toggle (B2B / B2C)
@@ -188,17 +200,9 @@ export function initInteractions(bootSequenceFn, onBootReady) {
     }
   });
 
-  // On init: load saved mode and apply copy
+  // On init: load saved mode and apply copy. swapCopy() also wires the
+  // mailto href (single source of truth — task-github-landing-page-09);
+  // the separate init-time href wiring was removed as a redundant second path.
   loadSavedMode();
   swapCopy();
-
-  // Wire up mailto link with dynamic href from config
-  const mailtoLink = document.getElementById('mailto-link');
-  if (mailtoLink && COPY?.ctaMailto) {
-    const mode = getMode();
-    const mailtoUrl = COPY.ctaMailto[mode];
-    if (mailtoUrl) {
-      mailtoLink.href = mailtoUrl;
-    }
-  }
 }

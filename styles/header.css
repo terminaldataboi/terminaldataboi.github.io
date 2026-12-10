@@ -13,6 +13,14 @@
   margin-bottom: var(--space-xl);
 }
 
+/* Left header group — nav link + brand tag (arsenal.html). Replaces the
+   codebase's only inline style attribute (task-github-landing-page-09 / audit L7). */
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
 .brand-tag {
   display: flex;
   align-items: center;
