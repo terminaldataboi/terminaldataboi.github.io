@@ -19,3 +19,4 @@
 | 6 | Contact form — composed mailto (registry task-github-landing-page-03) | done | 2026-12-10 |
 | 7 | i18n parity pass (registry task-github-landing-page-06) | done | 2026-12-10 |
 | 8 | Accessibility pass — reduced motion + ARIA + skip-link (registry task-github-landing-page-07) | done | 2026-12-10 |
+| 9 | Open Graph / social meta tags — OG + twitter:card + og-image (registry task-github-landing-page-08) | done | 2026-12-10 |
