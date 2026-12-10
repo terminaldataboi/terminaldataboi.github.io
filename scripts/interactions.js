@@ -31,7 +31,7 @@ function showToast(msg) {
 // ===========================================================================
 
 const MODE_LABELS = { b2b: "B2B", b2c: "B2C" };
-const MODE_TOAST = { b2b: "Business (B2B) mode", b2c: "Personal (B2C) mode" };
+const MODE_TOAST = { b2b: "Business ( B2B ) mode", b2c: "Personal ( B2C ) mode" };
 
 function swapCopy() {
   const mode = getMode();
@@ -72,7 +72,7 @@ function swapCopy() {
   const btn = document.getElementById("btn-audience");
   if (btn) {
     btn.textContent = MODE_LABELS[mode];
-    btn.title = mode === "b2c" ? "Switch to Business (B2B)" : "Switch to Personal (B2C)";
+    btn.title = mode === "b2c" ? "Switch to Business ( B2B )" : "Switch to Personal ( B2C )";
     // aria-pressed reflects state (task-github-landing-page-07 / audit L6):
     // pressed = Business (B2B) mode active.
     btn.setAttribute("aria-pressed", String(mode === "b2b"));

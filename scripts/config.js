@@ -353,8 +353,8 @@ export const COPY = {
     b2c: "Please add a valid email so we can reply."
   },
   cfErrMsg: {
-    b2b: "Please add a short brief (a line or two is plenty).",
-    b2c: "Please add a short message (a line or two is plenty)."
+    b2b: "Please add a short brief ( a line or two is plenty ).",
+    b2c: "Please add a short message ( a line or two is plenty )."
   },
   cfStatus: {
     b2b: "Email composed—your mail app should open to send it.",
@@ -379,8 +379,8 @@ export const COPY = {
     b2c: "How long does a typical drive rescue take?"
   },
   faqA1: {
-    b2b: "Standard jobs process within 3-5 business days; large arrays (10+ drives) run 1-2 weeks. You receive a committed timeline during the initial diagnostic.",
-    b2c: "Most drives are processed within 3-5 business days. Large arrays (10+ drives) may take 1-2 weeks. We'll give you a timeline during your free checkup."
+    b2b: "Standard jobs process within 3-5 business days; large arrays ( 10+ drives ) run 1-2 weeks. You receive a committed timeline during the initial diagnostic.",
+    b2c: "Most drives are processed within 3-5 business days. Large arrays ( 10+ drives ) may take 1-2 weeks. We'll give you a timeline during your free checkup."
   },
   faqQ2: {
     b2b: "What safeguards apply while our data is in your custody?",
