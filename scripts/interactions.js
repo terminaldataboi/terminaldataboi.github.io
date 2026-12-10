@@ -60,7 +60,7 @@ function swapCopy() {
     const mailtoKey = isArsenal ? "arsenalCtaMailtoSubject" : "mailtoSubject";
     if (mailtoDict[mailtoKey] && mailtoDict[mailtoKey][mode]) {
       const encoded = encodeURIComponent(mailtoDict[mailtoKey][mode]);
-      mailtoLink.href = `mailto:YOUR_EMAIL@DOMAIN.COM?subject=${encoded}`;
+      mailtoLink.href = `mailto:terminal.data.boi@gmail.com?subject=${encoded}`;
     }
   }
 

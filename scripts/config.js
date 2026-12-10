@@ -220,8 +220,8 @@ export const COPY = {
     b2c: "Terminal Data - Free Personal Checkup"
   },
   ctaMailto: {
-    b2b: "mailto:hello@terminaldata.idaho?subject=Terminal%20Data%20-%20Free%20Business%20Triage",
-    b2c: "mailto:hello@terminaldata.idaho?subject=Terminal%20Data%20-%20Free%20Personal%20Checkup"
+    b2b: "mailto:terminal.data.boi@gmail.com?subject=Terminal%20Data%20-%20Free%20Business%20Triage",
+    b2c: "mailto:terminal.data.boi@gmail.com?subject=Terminal%20Data%20-%20Free%20Personal%20Checkup"
   }
 };
 
