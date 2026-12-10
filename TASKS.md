@@ -1,19 +1,18 @@
 # Terminal Data — Landing Page Tasks
 
 Persistent source of truth for the landing-page work stream. Synced with the registry at
-`/vault/20_Terminal_Data/Tasks/registry.json` (series `task-github-landing-page` + `-01`…`-10`).
-Last reconciled: 2026-12-10 (task-github-landing-page-05).
+`/vault/20_Terminal_Data/Tasks/registry.json` (series `task-github-landing-page` + `-01`…`-13`).
+Last reconciled: 2026-12-10 (-11 parked / -12 completed).
 
 ## Open items (registry-mapped)
 
 | Registry task | Item | State |
 |---|---|---|
 | `task-github-landing-page-04` | Pricing details refinement — replace boilerplate tiers (Starter $149 / Family Archive $349 / Legacy Vault Custom) with owner-supplied pricing/tiers/copy, both b2c + b2b modes | **PARKED** — requires owner-supplied content (searched repo/plans/references 2026-12-10: none exists). Owner held 2026-12-10: "hold off on the pricing for now". Do not start without owner content. |
-| `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants — distinct products/values per audience mode, wired to the audience toggle | **OPEN** — registered 2026-12-10 per owner direction; content owner-supplied (same gate as `-04`); structural split vs content refinement land together. |
-| `task-github-landing-page-12` | Remove Scanlines + Replay buttons from UI (both pages) — overlay effect stays; orphaned `-09` persistence helpers dispositioned at implementation | **OPEN** — registered 2026-12-10 per owner direction (task 2 of new-task batch). |
+| `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants — distinct products/values per audience mode, wired to the audience toggle | **PARKED** — 2026-12-10 owner ruling (prose; clarify form timed out): parked alongside `-04`; no owner-supplied per-mode pricing content exists. Unblocks only on owner-supplied b2c/b2b tier content. `-12` takes its place in the queue. |
 | `task-github-landing-page-13` | Add specialist icons to the Arsenal instrument matrix — existing brand icons (`References/BRAND_GUIDE/PNG/`, all 8 tools) → web-optimized assets; **owner SVG delivery preferred** (offered 2026-12-10) | **OPEN** — registered + corrected 2026-12-10 per owner direction (task 3 of new-task batch). |
 
-No other open work items — the remaining series tasks (-01, -02, -03, -05…-10) are completed (see Status below).
+No other open work items — the remaining series tasks (-01, -02, -03, -05…-10, -12) are completed (see Status below).
 
 ## On hold (indefinite)
 
@@ -55,9 +54,9 @@ established dark-card treatment in both themes.
 | `task-github-landing-page-08` | Open Graph / social meta tags + og-image | completed | 2026-12-10 | `adafaca` |
 | `task-github-landing-page-09` | Code hygiene sweep | completed | 2026-12-10 | `bcdd914` |
 | `task-github-landing-page-10` | Fix undefined `--accent-tan` (CTA invisible, light theme) | completed | 2026-12-10 | `320a07c` |
-| `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants | unprocessed — open | — | registered 2026-12-10; owner content gate (ties to `-04`) |
-| `task-github-landing-page-12` | Remove Scanlines + Replay buttons (both pages) | unprocessed — open | — | registered 2026-12-10; overlay effect stays |
+| `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants | unprocessed — parked | — | PARKED 2026-12-10 per owner ruling; ties to `-04` content gate |
+| `task-github-landing-page-12` | Remove Scanlines + Replay buttons (both pages) | completed | 2026-12-10 | `7f61766`; overlay effect stays; not pushed |
 | `task-github-landing-page-13` | Add specialist icons to Arsenal instrument matrix | unprocessed — open | — | registered + corrected 2026-12-10; brand PNGs exist; owner SVG preferred |
 
-Parent: `task-github-landing-page` (active — closes when `-04`/`-11`/`-12`/`-13` resolve or are ruled out).
-Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10}_resolution.md`.
+Parent: `task-github-landing-page` (active — closes when `-04`/`-11`/`-13` resolve or are ruled out).
+Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10,12}_resolution.md`.
