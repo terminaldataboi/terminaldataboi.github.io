@@ -143,6 +143,19 @@ export function initInteractions(bootSequenceFn, onBootReady) {
     btnAudience.addEventListener("click", toggleAudienceMode);
   }
 
+  // Back-to-top: reveal after scrolling past the fold
+  const btnBackToTop = document.getElementById("btn-back-to-top");
+  if (btnBackToTop) {
+    const updateBackToTop = () => {
+      btnBackToTop.classList.toggle("visible", window.scrollY > window.innerHeight * 0.6);
+    };
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
+    btnBackToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   // Listen for URL hash changes (e.g., direct link with #b2b)
   window.addEventListener("hashchange", () => {
     const hash = window.location.hash.replace("#", "");
