@@ -287,6 +287,124 @@ export const COPY = {
   cfFallback: {
     b2b: "Mail app didn't open? Write us directly:",
     b2c: "Mail app didn't open? Write us directly:"
+  },
+  // FAQ + pricing headers and body copy (task-github-landing-page-06 / audit M1).
+  // Existing HTML text = b2c baseline; b2b variants adapt tone, facts unchanged.
+  faqLabel: {
+    b2b: "02 // OPERATIONS & SAFEGUARDS",
+    b2c: "02 // COMMON QUESTIONS"
+  },
+  faqTitle: {
+    b2b: "Operational Questions, Answered",
+    b2c: "Frequently Asked Questions"
+  },
+  faqQ1: {
+    b2b: "What is the typical turnaround for a consolidation job?",
+    b2c: "How long does a typical drive rescue take?"
+  },
+  faqA1: {
+    b2b: "Standard jobs process within 3-5 business days; large arrays (10+ drives) run 1-2 weeks. You receive a committed timeline during the initial diagnostic.",
+    b2c: "Most drives are processed within 3-5 business days. Large arrays (10+ drives) may take 1-2 weeks. We'll give you a timeline during your free checkup."
+  },
+  faqQ2: {
+    b2b: "What safeguards apply while our data is in your custody?",
+    b2c: "Is my data safe during the process?"
+  },
+  faqA2: {
+    b2b: "Chain of custody: we work on physical copies only — originals are never modified. All processing happens in our Boise facility, air-gapped, with zero cloud connectivity.",
+    b2c: "Absolutely. We work on physical copies only — your original drives are never modified. All work happens in our Boise-based facility with zero cloud connectivity."
+  },
+  faqQ3: {
+    b2b: "What if a drive won't spin up?",
+    b2c: "What if a drive won't spin up?"
+  },
+  faqA3: {
+    b2b: "Many drives that appear dead are recoverable with specialized equipment. Mechanical failure assessment is included in the initial diagnostic, with documented next steps.",
+    b2c: "Many drives that appear dead can be recovered with specialized tools. We assess mechanical failures during the free checkup and recommend next steps."
+  },
+  faqQ4: {
+    b2b: "Do you offer ongoing backup services?",
+    b2c: "Do you offer ongoing backup services?"
+  },
+  faqA4: {
+    b2b: "Yes. Post-rescue, we implement scheduled backups on physical media rotation — on-premise, no cloud, no recurring subscriptions.",
+    b2c: "Yes. After the initial rescue, we can set up automated backup schedules using physical media rotation — no cloud, no subscriptions."
+  },
+  faqQ5: {
+    b2b: "How is pricing determined?",
+    b2c: "How much does it cost?"
+  },
+  faqA5: {
+    b2b: "Pricing scales with drive count, data volume, and complexity. The free 30-minute diagnostic includes a detailed estimate with no obligation.",
+    b2c: "Pricing depends on drive count, data volume, and complexity. Your free 30-minute checkup includes a detailed estimate with no obligation."
+  },
+  pricingLabel: {
+    b2b: "03 // ENGAGEMENT & PRICING",
+    b2c: "03 // PRICING"
+  },
+  pricingTitle: {
+    b2b: "Transparent, Scope-Based Pricing",
+    b2c: "Simple, Transparent Pricing"
+  },
+  tier1Desc: {
+    b2b: "1-2 drives, up to 2TB — workstation or small-office scope",
+    b2c: "1-2 drives, up to 2TB of data"
+  },
+  tier1F1: {
+    b2b: "Full-drive rescue & structured organization",
+    b2c: "Full drive rescue & organization"
+  },
+  tier1F2: {
+    b2b: "Media indexing by EXIF date",
+    b2c: "Photo & video sorting by date"
+  },
+  tier1F3: {
+    b2b: "Deterministic deduplication",
+    b2c: "Duplicate removal"
+  },
+  tier1F4: {
+    b2b: "Free 30-min diagnostic",
+    b2c: "Free 30-min checkup"
+  },
+  tier2Desc: {
+    b2b: "3-5 drives, up to 10TB — studio or department scope",
+    b2c: "3-5 drives, up to 10TB of data"
+  },
+  tier2F1: {
+    b2b: "Everything in Starter",
+    b2c: "Everything in Starter"
+  },
+  tier2F2: {
+    b2b: "OCR extraction for legacy documents & PDFs",
+    b2c: "OCR for scanned documents"
+  },
+  tier2F3: {
+    b2b: "Catalog & relationship indexing",
+    b2c: "Family tree organization"
+  },
+  tier2F4: {
+    b2b: "Physical backup media included",
+    b2c: "Physical backup media included"
+  },
+  tier3Desc: {
+    b2b: "6+ drives, large archives, complex or multi-site setups",
+    b2c: "6+ drives, large archives, complex setups"
+  },
+  tier3F1: {
+    b2b: "Everything in Family Archive",
+    b2c: "Everything in Family Archive"
+  },
+  tier3F2: {
+    b2b: "Legacy format migration",
+    b2c: "Legacy format migration"
+  },
+  tier3F3: {
+    b2b: "Multi-decade retention planning",
+    b2c: "Multi-generational organization"
+  },
+  tier3F4: {
+    b2b: "On-prem backup schedule implementation",
+    b2c: "Ongoing backup schedule setup"
   }
 };
 

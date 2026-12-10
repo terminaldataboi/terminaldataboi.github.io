@@ -78,6 +78,19 @@ export const ARSENAL_COPY = {
     b2b: "Self-contained, human-readable directory trees accessible for decades.",
     b2c: "Self-contained, human-readable directory trees accessible for decades."
   },
+  // Row 5 — Support & Care (task-github-landing-page-06 / audit M1 item c)
+  pillarSupport: {
+    b2b: "Support & Care",
+    b2c: "Support & Care"
+  },
+  saasSupport: {
+    b2b: "Community forums, AI chatbots, and ticket queues with no accountable engineer.",
+    b2c: "Community forums, AI chatbots, and ticket queues with no real human accountability."
+  },
+  customSupport: {
+    b2b: "Direct human support from the engineers who built your toolchain—Boise-based, phone-callable, no ticket queues.",
+    b2c: "Direct human support from the team that built your tools—Boise-based, phone-callable."
+  },
 
   // Section 02 — Instrument Suite
   section02Label: {
