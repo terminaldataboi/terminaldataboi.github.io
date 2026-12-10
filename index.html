@@ -7,7 +7,7 @@
   <title>Terminal Data | Local Data Sovereignty &amp; Archive Architecture</title>
   <!-- Custom Pixel Favicon -->
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="styles/main.css?v=4" />
+  <link rel="stylesheet" href="styles/main.css?v=5" />
 </head>
 <body>
   <div class="ambient-backdrop"></div>
@@ -185,6 +185,44 @@
           <a class="btn btn-primary" id="mailto-link" href="#" data-i18n-mailto>Request Consultation via Email</a>
           <a class="btn btn-outline-light" href="https://instagram.com/terminal.data" target="_blank" rel="noopener">DM @Terminal.Data</a>
         </div>
+
+        <!-- Contact form: composes the email in the visitor's own mail app
+             (owner ruling 2026-12-10, task-github-landing-page-03: zero third parties) -->
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="contact-grid">
+            <div class="contact-field">
+              <label for="cf-name" data-i18n="cfNameLabel">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" data-i18n-placeholder="cfNamePh" placeholder="e.g. Sam Family" />
+            </div>
+            <div class="contact-field">
+              <label for="cf-email" data-i18n="cfEmailLabel">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" data-i18n-placeholder="cfEmailPh" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="contact-field">
+            <label for="cf-topic" data-i18n="cfTopicLabel">What needs rescuing?</label>
+            <select id="cf-topic" name="topic">
+              <option>Family photos &amp; videos</option>
+              <option>Old hard drives / laptops</option>
+              <option>Backup setup</option>
+              <option>Business archive</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="contact-field">
+            <label for="cf-message" data-i18n="cfMsgLabel">Tell us about it</label>
+            <textarea id="cf-message" name="message" rows="4" data-i18n-placeholder="cfMsgPh" placeholder="Drives, laptops, photo counts—anything that helps"></textarea>
+          </div>
+          <p id="cf-error" class="contact-error" role="alert" hidden></p>
+          <div class="contact-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="cfSubmit">Compose Email via My Mail App</button>
+          </div>
+          <p id="cf-status" class="contact-status" role="status" aria-live="polite" hidden></p>
+          <p class="contact-fallback">
+            <span data-i18n="cfFallback">Mail app didn't open? Write us directly:</span>
+            <a id="cf-direct-link" href="mailto:terminal.data.boi@gmail.com">terminal.data.boi@gmail.com</a>
+          </p>
+        </form>
       </div>
     </section>
 

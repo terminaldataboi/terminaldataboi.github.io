@@ -107,6 +107,17 @@ export const TOAST_MESSAGES = {
   lightMode: "Light Studio Canvas Active"
 };
 
+// ===========================================================================
+// Contact — single source for the contact address + subject prefix.
+// Owner ruling 2026-12-10 (task-github-landing-page-03): JS-composed mailto
+// form — zero third parties; the message is composed in the visitor's own
+// mail client. (Note for task-github-landing-page-09: fold these together
+// with the mailto dictionaries into one source of truth.)
+// ===========================================================================
+
+export const CONTACT_EMAIL = "terminal.data.boi@gmail.com";
+export const CONTACT_SUBJECT_PREFIX = "Terminal Data - ";
+
 export const SVG_CONFIG = {
   wordmark: { pxW: 1.95, pxH: 2.05, letterGap: 2.2, startX: 2.2, startY: 49.2 },
   dataHeader: { startX: 53.5, startY: 70.4, pxW: 0.95, pxH: 1.0 },
@@ -222,6 +233,60 @@ export const COPY = {
   ctaMailto: {
     b2b: "mailto:terminal.data.boi@gmail.com?subject=Terminal%20Data%20-%20Free%20Business%20Triage",
     b2c: "mailto:terminal.data.boi@gmail.com?subject=Terminal%20Data%20-%20Free%20Personal%20Checkup"
+  },
+  // Contact form (task-github-landing-page-03) — labels, placeholders,
+  // validation messages, and status/fallback copy.
+  cfNameLabel: {
+    b2b: "Contact name",
+    b2c: "Your name"
+  },
+  cfNamePh: {
+    b2b: "e.g. Acme Studio",
+    b2c: "e.g. Sam Family"
+  },
+  cfEmailLabel: {
+    b2b: "Email",
+    b2c: "Email"
+  },
+  cfEmailPh: {
+    b2b: "you@company.com",
+    b2c: "you@example.com"
+  },
+  cfTopicLabel: {
+    b2b: "What needs triaging?",
+    b2c: "What needs rescuing?"
+  },
+  cfMsgLabel: {
+    b2b: "Brief the situation",
+    b2c: "Tell us about it"
+  },
+  cfMsgPh: {
+    b2b: "Drive count, formats, volumes, timeline—whatever helps",
+    b2c: "Drives, laptops, photo counts—anything that helps"
+  },
+  cfSubmit: {
+    b2b: "Compose Email via My Mail App",
+    b2c: "Compose Email via My Mail App"
+  },
+  cfErrName: {
+    b2b: "Please add a contact name.",
+    b2c: "Please add your name."
+  },
+  cfErrEmail: {
+    b2b: "Please add a valid email so we can reply.",
+    b2c: "Please add a valid email so we can reply."
+  },
+  cfErrMsg: {
+    b2b: "Please add a short brief (a line or two is plenty).",
+    b2c: "Please add a short message (a line or two is plenty)."
+  },
+  cfStatus: {
+    b2b: "Email composed—your mail app should open to send it.",
+    b2c: "Email composed—your mail app should open to send it."
+  },
+  cfFallback: {
+    b2b: "Mail app didn't open? Write us directly:",
+    b2c: "Mail app didn't open? Write us directly:"
   }
 };
 

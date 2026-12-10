@@ -53,6 +53,15 @@ function swapCopy() {
     }
   });
 
+  // Placeholder attribute swaps (e.g. contact form inputs)
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    const dict = isArsenal ? arsenalDict : baseDict;
+    if (dict[key] && dict[key][mode]) {
+      el.setAttribute("placeholder", dict[key][mode]);
+    }
+  });
+
   // Mailto link subject line swap
   const mailtoLink = document.getElementById("mailto-link");
   if (mailtoLink) {

@@ -7,6 +7,7 @@
 import { buildMonitor, buildPrompt, buildTerminalWordmark, buildTanBox, buildDataHeader, buildMagentaIcon, buildSubText } from "./svg-builder.js";
 import { initAmbientParticles } from "./ambient-canvas.js";
 import { initInteractions } from "./interactions.js";
+import { initContactForm } from "./contact-form.js";
 import { playBootSequence } from "./boot-sequence.js";
 
 function onBootReady() {
@@ -35,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Wire up all interactions (passes playBootSequence reference)
   initInteractions(playBootSequence, onBootReady);
+
+  // Contact form (composed-mailto; owner ruling 2026-12-10)
+  initContactForm();
 
   // Play initial boot sequence
   playBootSequence(onBootReady);

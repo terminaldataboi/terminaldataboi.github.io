@@ -16,3 +16,4 @@
 | 3 | Feature work | pending | 2026-11-22 |
 | 4 | Something else | pending | 2026-11-22 |
 | 5 | Back-to-top link (registry task-github-landing-page-02) | done | 2026-12-10 |
+| 6 | Contact form — composed mailto (registry task-github-landing-page-03) | done | 2026-12-10 |

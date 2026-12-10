@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Terminal Data — Contact Form (composed-mailto card)
+   Sits inside the consultation CTA box; themed entirely from CSS vars.
+   ========================================================================== */
+
+.contact-form {
+  margin-top: var(--space-xl);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--earth-brown);
+  border-radius: 3px;
+  padding: var(--space-lg);
+  text-align: left;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.contact-field {
+  margin-bottom: var(--space-md);
+}
+
+.contact-grid .contact-field {
+  margin-bottom: 0;
+}
+
+.contact-form label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: var(--ink-black);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 0.55rem 0.7rem;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--earth-brown);
+  outline-offset: 1px;
+  border-color: var(--earth-brown);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.contact-error {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--crimson);
+  margin: var(--space-sm) 0 0;
+}
+
+.contact-status {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-black);
+  border-left: 3px solid var(--earth-brown);
+  padding-left: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+}
+
+.contact-actions {
+  margin-top: var(--space-md);
+}
+
+.contact-fallback {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--slate-dark);
+  margin: var(--space-md) 0 0;
+}
+
+.contact-fallback a {
+  color: var(--crimson);
+}
+
+@media (max-width: 640px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
