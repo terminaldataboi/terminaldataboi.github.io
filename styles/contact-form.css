@@ -64,14 +64,18 @@
   min-height: 90px;
 }
 
-.contact-error {
+/* Compound selector: `.cta-box p` (0,1,1) from cta.css would otherwise override
+   class-only rules on these <p> elements (the contact form lives inside the
+   consultation CTA card) — cfFallback white-on-white bug, task-github-landing-page
+   owner-reported 2026-12-10; same class as the -10 flagged finding. */
+.contact-form .contact-error {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--crimson);
   margin: var(--space-sm) 0 0;
 }
 
-.contact-status {
+.contact-form .contact-status {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--ink-black);
@@ -84,15 +88,25 @@
   margin-top: var(--space-md);
 }
 
-.contact-fallback {
+.contact-form .contact-fallback {
   font-family: var(--mono);
   font-size: 0.74rem;
-  color: var(--slate-dark);
+  color: var(--ink-black);
   margin: var(--space-md) 0 0;
 }
 
 .contact-fallback a {
   color: var(--crimson);
+}
+
+/* Dark mode: crimson text on the slate form background is 1.9:1 (pre-existing
+   since -03; --crimson does not invert). The site's established dark-mode text
+   accent on slate is --earth-brown gold (cards.css precedent) — 6.2:1 here.
+   Light mode keeps crimson (4.9:1 on white, passes AA). Owner-reported contrast
+   fix 2026-12-10; flagged for owner veto. */
+body.dark-mode .contact-form .contact-error,
+body.dark-mode .contact-form .contact-fallback a {
+  color: var(--earth-brown);
 }
 
 @media (max-width: 640px) {
