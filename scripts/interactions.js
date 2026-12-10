@@ -1,19 +1,14 @@
 // ===========================================================================
 // Terminal Data — Interactions
-// Theme toggle, scanlines toggle, logo tilt, glitch pulse, toast notifications,
+// Theme toggle, logo tilt, glitch pulse, toast notifications,
 // and B2B/B2C audience mode toggle with copy swapping.
-// Receives playBootSequence as a dependency-injected callback.
 // ===========================================================================
 
-import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, prefersReducedMotion, buildMailto, loadSavedTheme, saveTheme, loadSavedScanlines, saveScanlines } from "./config.js";
+import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, prefersReducedMotion, buildMailto, loadSavedTheme, saveTheme } from "./config.js";
 import { ARSENAL_COPY } from "./arsenal-copy.js";
 import { triggerGlitch, isCurrentlyBooting } from "./boot-sequence.js";
 
 let isDarkMode = false;
-// Reduced motion (task-github-landing-page-07 / audit M2): scanlines default
-// OFF for motion-preferring visitors; the toggle remains functional so anyone
-// can opt back in.
-let scanlinesEnabled = !prefersReducedMotion();
 
 export function applyThemeColors() {
   const active = isDarkMode ? PALETTE.dark : PALETTE.light;
@@ -93,11 +88,9 @@ function toggleAudienceMode() {
   showToast(MODE_TOAST[next]);
 }
 
-export function initInteractions(bootSequenceFn, onBootReady) {
+export function initInteractions() {
   const card = document.getElementById("logo-card");
-  const btnReplay = document.getElementById("btn-replay");
   const btnTheme = document.getElementById("btn-theme");
-  const btnScanlines = document.getElementById("btn-scanlines");
   const scanlineOverlay = document.getElementById("scanline-overlay");
 
   // 3D tilt on mouse move
@@ -120,18 +113,6 @@ export function initInteractions(bootSequenceFn, onBootReady) {
     }
   });
 
-  // Double-click: replay boot
-  card.addEventListener("dblclick", () => {
-    bootSequenceFn(onBootReady);
-    showToast(TOAST_MESSAGES.reboot);
-  });
-
-  // Replay button
-  btnReplay.addEventListener("click", () => {
-    bootSequenceFn(onBootReady);
-    showToast(TOAST_MESSAGES.reboot);
-  });
-
   // Theme toggle — aria-pressed reflects dark-mode state (task-github-landing-page-07).
   // Saved preference wins on load (task-github-landing-page-09 / audit L5).
   if (loadSavedTheme() === "dark") {
@@ -152,24 +133,13 @@ export function initInteractions(bootSequenceFn, onBootReady) {
     showToast(isDarkMode ? TOAST_MESSAGES.darkMode : TOAST_MESSAGES.lightMode);
   });
 
-  // Scanlines toggle — aria-pressed reflects on/off state (task-github-landing-page-07).
-  // A saved preference overrides the reduced-motion default when present
-  // (task-github-landing-page-09 / audit L5); the toggle stays functional either way.
-  const savedScanlines = loadSavedScanlines();
-  if (savedScanlines !== null) {
-    scanlinesEnabled = savedScanlines === "on";
+  // Scanlines overlay — the effect stays (task-github-landing-page-07 default:
+  // on, except reduced-motion visitors). The Scanlines + Replay buttons were
+  // removed per task-github-landing-page-12, so the -09 saved-preference
+  // override went with them; boot still plays on load (main.js).
+  if (prefersReducedMotion()) {
+    scanlineOverlay.classList.add("hidden-scanlines");
   }
-  const applyScanlines = () => {
-    scanlineOverlay.classList.toggle("hidden-scanlines", !scanlinesEnabled);
-    btnScanlines.textContent = scanlinesEnabled ? "Scanlines: On" : "Scanlines: Off";
-    btnScanlines.setAttribute("aria-pressed", String(scanlinesEnabled));
-  };
-  applyScanlines(); // sync initial state (saved pref, else reduced-motion default)
-  btnScanlines.addEventListener("click", () => {
-    scanlinesEnabled = !scanlinesEnabled;
-    applyScanlines();
-    saveScanlines(scanlinesEnabled);
-  });
 
   // Audience mode toggle (B2B / B2C)
   const btnAudience = document.getElementById("btn-audience");

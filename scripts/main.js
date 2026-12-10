@@ -34,8 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize ambient particles
   initAmbientParticles();
 
-  // Wire up all interactions (passes playBootSequence reference)
-  initInteractions(playBootSequence, onBootReady);
+  // Wire up all interactions
+  initInteractions();
 
   // Contact form (composed-mailto; owner ruling 2026-12-10)
   initContactForm();

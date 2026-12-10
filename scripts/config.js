@@ -102,7 +102,6 @@ export const TELEMETRY = {
 
 export const TOAST_MESSAGES = {
   glitch: "CRT Sync Pulse Executed",
-  reboot: "Rebooting TERMINAL sequence...",
   darkMode: "Dark CRT Phosphor Active",
   lightMode: "Light Studio Canvas Active"
 };
@@ -223,14 +222,14 @@ export function loadSavedMode() {
 }
 
 // ===========================================================================
-// Theme + scanline persistence (task-github-landing-page-09 / audit L5)
-// Audience mode is a per-session context (sessionStorage); theme and
-// scanlines are standing preferences, so they persist in localStorage and
-// survive reloads AND revisits. Both go through the guarded helpers above.
+// Theme persistence (task-github-landing-page-09 / audit L5; scanline
+// persistence removed by task-github-landing-page-12 with its toggle button)
+// Audience mode is a per-session context (sessionStorage); theme is a
+// standing preference, so it persists in localStorage and survives reloads
+// AND revisits. It goes through the guarded helpers above.
 // ===========================================================================
 
 const THEME_STORAGE_KEY = "terminal-theme";
-const SCANLINES_STORAGE_KEY = "terminal-scanlines";
 
 export function loadSavedTheme() {
   const saved = storageGet("localStorage", THEME_STORAGE_KEY);
@@ -239,15 +238,6 @@ export function loadSavedTheme() {
 
 export function saveTheme(isDark) {
   storageSet("localStorage", THEME_STORAGE_KEY, isDark ? "dark" : "light");
-}
-
-export function loadSavedScanlines() {
-  const saved = storageGet("localStorage", SCANLINES_STORAGE_KEY);
-  return saved === "on" || saved === "off" ? saved : null;
-}
-
-export function saveScanlines(enabled) {
-  storageSet("localStorage", SCANLINES_STORAGE_KEY, enabled ? "on" : "off");
 }
 
 // ===========================================================================
