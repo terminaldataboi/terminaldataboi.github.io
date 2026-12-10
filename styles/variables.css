@@ -34,6 +34,7 @@
   --ink-black: #071907;
   --slate-dark: #39495E;
   --earth-brown: #F5CB61;
+  --accent-tan: #F5CB61;
   --crimson: #DB1F47;
   --border-subtle: rgba(57, 73, 94, 0.16);
   --grid-color: rgba(57, 73, 94, 0.045);
@@ -62,6 +63,7 @@
   /* Layout */
   --max-width: 1040px;
   --grid-size: 28px;
+  --radius-md: 3px;
 
   /* Transitions */
   --transition-fast: 0.15s ease;
@@ -77,6 +79,7 @@ body.dark-mode {
   --ink-black: #FBFAF5;
   --slate-dark: #B8A070;
   --earth-brown: #F5CB61;
+  --accent-tan: #B8A070;
   --crimson: #DB1F47;
   --border-subtle: rgba(232, 228, 223, 0.08);
   --grid-color: rgba(232, 228, 223, 0.025);
