@@ -10,6 +10,7 @@ Last reconciled: 2026-12-10 (task-github-landing-page-05).
 |---|---|---|
 | `task-github-landing-page-04` | Pricing details refinement — replace boilerplate tiers (Starter $149 / Family Archive $349 / Legacy Vault Custom) with owner-supplied pricing/tiers/copy, both b2c + b2b modes | **PARKED** — requires owner-supplied content (searched repo/plans/references 2026-12-10: none exists). Owner held 2026-12-10: "hold off on the pricing for now". Do not start without owner content. |
 | `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants — distinct products/values per audience mode, wired to the audience toggle | **OPEN** — registered 2026-12-10 per owner direction; content owner-supplied (same gate as `-04`); structural split vs content refinement land together. |
+| `task-github-landing-page-12` | Remove Scanlines + Replay buttons from UI (both pages) — overlay effect stays; orphaned `-09` persistence helpers dispositioned at implementation | **OPEN** — registered 2026-12-10 per owner direction (task 2 of new-task batch). |
 
 No other open work items — the remaining series tasks (-01, -02, -03, -05…-10) are completed (see Status below).
 
@@ -54,6 +55,7 @@ established dark-card treatment in both themes.
 | `task-github-landing-page-09` | Code hygiene sweep | completed | 2026-12-10 | `bcdd914` |
 | `task-github-landing-page-10` | Fix undefined `--accent-tan` (CTA invisible, light theme) | completed | 2026-12-10 | `320a07c` |
 | `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants | unprocessed — open | — | registered 2026-12-10; owner content gate (ties to `-04`) |
+| `task-github-landing-page-12` | Remove Scanlines + Replay buttons (both pages) | unprocessed — open | — | registered 2026-12-10; overlay effect stays |
 
-Parent: `task-github-landing-page` (active — closes when `-04`/`-11` resolve or are ruled out).
+Parent: `task-github-landing-page` (active — closes when `-04`/`-11`/`-12` resolve or are ruled out).
 Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10}_resolution.md`.
