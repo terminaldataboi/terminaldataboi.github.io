@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Terminal Data — Accessibility (task-github-landing-page-07)
+   Skip link + prefers-reduced-motion gating (audit M2 + L6).
+   ========================================================================== */
+
+/* Skip link — off-screen until it receives keyboard focus (first Tab stop). */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: -9999px;
+  z-index: 200;
+  padding: 0.55rem 1rem;
+  background: var(--ink-black);
+  color: var(--bg-canvas);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  border-left: 3px solid var(--earth-brown);
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Skip target: programmatically focusable container; the focus is announced
+   by screen readers, so no visible ring on the section itself. */
+#main-content:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+   Reduced motion (audit M2)
+   Neutralizes every CSS animation/transition: CRT power beam, cursor blink,
+   pixel glitch, hover lifts, theme color fades, scanline opacity. The JS-side
+   gates (boot sequence, particle loop, glitch pulses, smooth scroll) live in
+   scripts/ — config.js prefersReducedMotion() is the single source of truth.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-beam,
+  .cursor-blink,
+  .glitch-active {
+    animation: none !important;
+  }
+
+  /* Cursor stays solid rather than blinking out. */
+  .cursor-blink {
+    opacity: 1;
+  }
+}

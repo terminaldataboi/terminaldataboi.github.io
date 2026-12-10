@@ -7,9 +7,10 @@
   <title>Terminal Data | Local Data Sovereignty &amp; Archive Architecture</title>
   <!-- Custom Pixel Favicon -->
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="styles/main.css?v=5" />
+  <link rel="stylesheet" href="styles/main.css?v=6" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="ambient-backdrop"></div>
   <div id="scanline-overlay" class="scanline-overlay"></div>
   <div id="toast" class="toast">Boot sequence initialized</div>
@@ -26,14 +27,14 @@
       <div class="top-controls">
         <a class="arsenal-nav-link" href="arsenal.html" title="View custom tool suite">[ ARSENAL // TOOLS ]</a>
         <button id="btn-replay" class="pill-btn" type="button" title="Replay CRT Boot">↻ Replay</button>
-        <button id="btn-theme" class="pill-btn" type="button">Dark CRT</button>
-        <button id="btn-scanlines" class="pill-btn" type="button">Scanlines: On</button>
-        <button id="btn-audience" class="pill-btn audience-toggle" type="button" title="Switch audience mode">B2C</button>
+        <button id="btn-theme" class="pill-btn" type="button" aria-pressed="false">Dark CRT</button>
+        <button id="btn-scanlines" class="pill-btn" type="button" aria-pressed="true">Scanlines: On</button>
+        <button id="btn-audience" class="pill-btn audience-toggle" type="button" title="Switch audience mode" aria-pressed="false">B2C</button>
       </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="main-content" tabindex="-1">
       <div class="hero-visual">
         <div id="logo-card" class="logo-card" title="Click to pulse CRT // Double-click to reboot">
           <canvas id="ambient-canvas"></canvas>

@@ -3,7 +3,7 @@
 // CRT boot animation, glitch effects, telemetry text updates.
 // ==========================================================================
 
-import { BOOT_TIMING, TELEMETRY } from "./config.js";
+import { BOOT_TIMING, TELEMETRY, prefersReducedMotion } from "./config.js";
 
 let bootTimers = [];
 let isBooting = false;
@@ -20,6 +20,10 @@ function schedule(fn, delay) {
 }
 
 export function triggerGlitch(duration = 260) {
+  // Reduced motion (task-github-landing-page-07 / audit M2): the glitch is
+  // pure motion (RGB split + translate) — skip it entirely, no flash.
+  if (prefersReducedMotion()) return;
+
   const svg = document.getElementById("terminal-svg");
   const rShift = document.getElementById("glitch-r");
   const bShift = document.getElementById("glitch-b");
@@ -66,6 +70,57 @@ export function playBootSequence(onReady) {
   const magParts = Array.from(document.querySelectorAll(".mag-part"));
   const archChars = Array.from(document.querySelectorAll(".arch-char"));
   const mgmtChars = Array.from(document.querySelectorAll(".mgmt-char"));
+
+  // Reduced motion (task-github-landing-page-07 / audit M2): skip the timed
+  // boot entirely — render the finished logo statically. No beam, no glitch,
+  // cursor solid (no blink), telemetry straight to READY.
+  if (prefersReducedMotion()) {
+    monParts.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transition = "none";
+    });
+    promptParts.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transition = "none";
+    });
+    if (cursorBlock) {
+      cursorBlock.style.opacity = "1";
+      cursorBlock.style.transition = "none";
+      cursorBlock.classList.remove("cursor-blink");
+    }
+    termLetters.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transform = "translateY(0)";
+      el.style.transition = "none";
+    });
+    tanSegs.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transition = "none";
+    });
+    dataPxs.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transition = "none";
+    });
+    magParts.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transform = "translateX(0)";
+      el.style.transition = "none";
+    });
+    archChars.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transition = "none";
+    });
+    mgmtChars.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transition = "none";
+    });
+    beam.classList.remove("animate-beam");
+    ambientCanvas.classList.add("active");
+    telemetry.textContent = TELEMETRY.ready;
+    isBooting = false;
+    if (typeof onReady === "function") onReady();
+    return;
+  }
 
   // Reset all parts to hidden
   monParts.forEach((el) => {

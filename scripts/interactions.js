@@ -5,12 +5,15 @@
 // Receives playBootSequence as a dependency-injected callback.
 // ===========================================================================
 
-import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode } from "./config.js";
+import { PALETTE, TOAST_MESSAGES, COPY, getMode, setMode, loadSavedMode, prefersReducedMotion } from "./config.js";
 import { ARSENAL_COPY } from "./arsenal-copy.js";
 import { triggerGlitch, isCurrentlyBooting } from "./boot-sequence.js";
 
 let isDarkMode = false;
-let scanlinesEnabled = true;
+// Reduced motion (task-github-landing-page-07 / audit M2): scanlines default
+// OFF for motion-preferring visitors; the toggle remains functional so anyone
+// can opt back in.
+let scanlinesEnabled = !prefersReducedMotion();
 
 export function applyThemeColors() {
   const active = isDarkMode ? PALETTE.dark : PALETTE.light;
@@ -78,6 +81,9 @@ function swapCopy() {
   if (btn) {
     btn.textContent = MODE_LABELS[mode];
     btn.title = mode === "b2c" ? "Switch to Business (B2B)" : "Switch to Personal (B2C)";
+    // aria-pressed reflects state (task-github-landing-page-07 / audit L6):
+    // pressed = Business (B2B) mode active.
+    btn.setAttribute("aria-pressed", String(mode === "b2b"));
   }
 }
 
@@ -129,26 +135,34 @@ export function initInteractions(bootSequenceFn, onBootReady) {
     showToast(TOAST_MESSAGES.reboot);
   });
 
-  // Theme toggle
+  // Theme toggle — aria-pressed reflects dark-mode state (task-github-landing-page-07)
+  btnTheme.setAttribute("aria-pressed", String(isDarkMode));
   btnTheme.addEventListener("click", () => {
     isDarkMode = !isDarkMode;
     document.body.classList.toggle("dark-mode", isDarkMode);
     btnTheme.textContent = isDarkMode ? "Light Studio" : "Dark CRT";
+    btnTheme.setAttribute("aria-pressed", String(isDarkMode));
     applyThemeColors();
     triggerGlitch(200);
     showToast(isDarkMode ? TOAST_MESSAGES.darkMode : TOAST_MESSAGES.lightMode);
   });
 
-  // Scanlines toggle
-  btnScanlines.addEventListener("click", () => {
-    scanlinesEnabled = !scanlinesEnabled;
+  // Scanlines toggle — aria-pressed reflects on/off state (task-github-landing-page-07)
+  const applyScanlines = () => {
     scanlineOverlay.classList.toggle("hidden-scanlines", !scanlinesEnabled);
     btnScanlines.textContent = scanlinesEnabled ? "Scanlines: On" : "Scanlines: Off";
+    btnScanlines.setAttribute("aria-pressed", String(scanlinesEnabled));
+  };
+  applyScanlines(); // sync initial state (reduced motion may have defaulted it off)
+  btnScanlines.addEventListener("click", () => {
+    scanlinesEnabled = !scanlinesEnabled;
+    applyScanlines();
   });
 
   // Audience mode toggle (B2B / B2C)
   const btnAudience = document.getElementById("btn-audience");
   if (btnAudience) {
+    btnAudience.setAttribute("aria-pressed", String(getMode() === "b2b"));
     btnAudience.addEventListener("click", toggleAudienceMode);
   }
 

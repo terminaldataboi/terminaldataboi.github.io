@@ -108,6 +108,29 @@ export const TOAST_MESSAGES = {
 };
 
 // ===========================================================================
+// Motion preference (task-github-landing-page-07 / audit M2)
+// Single source of truth for prefers-reduced-motion. Call sites read it LIVE
+// (matchMedia), so a mid-session OS preference change is picked up on the next
+// boot/glitch/scroll; persistent loops subscribe via onMotionPreferenceChange.
+// ===========================================================================
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+export function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+export function onMotionPreferenceChange(callback) {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", (e) => callback(e.matches));
+  } else if (typeof mq.addListener === "function") {
+    // Legacy Safari: listener receives the MediaQueryList itself (.matches).
+    mq.addListener((e) => callback(e.matches));
+  }
+}
+
+// ===========================================================================
 // Contact — single source for the contact address + subject prefix.
 // Owner ruling 2026-12-10 (task-github-landing-page-03): JS-composed mailto
 // form — zero third parties; the message is composed in the visitor's own

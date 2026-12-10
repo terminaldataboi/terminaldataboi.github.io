@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles/arsenal.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="ambient-backdrop"></div>
   <div id="scanline-overlay" class="scanline-overlay"></div>
   <div id="toast" class="toast">Boot sequence initialized</div>
@@ -29,14 +30,14 @@
       </div>
       <div class="top-controls">
         <button id="btn-replay" class="pill-btn" type="button" title="Replay CRT Boot">↻ Replay</button>
-        <button id="btn-theme" class="pill-btn" type="button">Dark CRT</button>
-        <button id="btn-scanlines" class="pill-btn" type="button">Scanlines: On</button>
-        <button id="btn-audience" class="pill-btn audience-toggle" type="button" title="Switch audience mode">B2C</button>
+        <button id="btn-theme" class="pill-btn" type="button" aria-pressed="false">Dark CRT</button>
+        <button id="btn-scanlines" class="pill-btn" type="button" aria-pressed="true">Scanlines: On</button>
+        <button id="btn-audience" class="pill-btn audience-toggle" type="button" title="Switch audience mode" aria-pressed="false">B2C</button>
       </div>
     </header>
 
     <!-- Hero Header -->
-    <section class="hero">
+    <section class="hero" id="main-content" tabindex="-1">
       <div class="hero-visual">
         <div id="logo-card" class="logo-card" title="Click to pulse CRT // Double-click to reboot">
           <canvas id="ambient-canvas"></canvas>
