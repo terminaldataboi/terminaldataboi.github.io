@@ -108,8 +108,8 @@ export const ARSENAL_COPY = {
     b2c: "SCOUT"
   },
   scoutSubtitle: {
-    b2b: "Pre-Flight Auditor & Recon Engine (Read-Only)",
-    b2c: "Pre-Flight Auditor & Recon Engine (Read-Only)"
+    b2b: "Pre-Flight Auditor & Recon Engine ( Read-Only )",
+    b2c: "Pre-Flight Auditor & Recon Engine ( Read-Only )"
   },
   scoutBadge: {
     b2b: "RECON",
@@ -126,8 +126,8 @@ export const ARSENAL_COPY = {
     b2c: "TOMAHAWK"
   },
   tomahawkSubtitle: {
-    b2b: "Logistics & Transport Engine (Inbound/Outbound)",
-    b2c: "Logistics & Transport Engine (Inbound/Outbound)"
+    b2b: "Logistics & Transport Engine ( Inbound/Outbound )",
+    b2c: "Logistics & Transport Engine ( Inbound/Outbound )"
   },
   tomahawkBadge: {
     b2b: "TRANSPORT",
@@ -144,8 +144,8 @@ export const ARSENAL_COPY = {
     b2c: "SAMURAI"
   },
   samuraiSubtitle: {
-    b2b: "Router & Dispatcher (Central Brain)",
-    b2c: "Router & Dispatcher (Central Brain)"
+    b2b: "Router & Dispatcher ( Central Brain )",
+    b2c: "Router & Dispatcher ( Central Brain )"
   },
   samuraiBadge: {
     b2b: "ROUTING",
@@ -162,8 +162,8 @@ export const ARSENAL_COPY = {
     b2c: "KATANA"
   },
   katanaSubtitle: {
-    b2b: "Media Specialist (Images & Videos)",
-    b2c: "Media Specialist (Images & Videos)"
+    b2b: "Media Specialist ( Images & Videos )",
+    b2c: "Media Specialist ( Images & Videos )"
   },
   katanaBadge: {
     b2b: "MEDIA",
@@ -180,8 +180,8 @@ export const ARSENAL_COPY = {
     b2c: "STILETTO"
   },
   stilettoSubtitle: {
-    b2b: "Document Specialist (PDFs)",
-    b2c: "Document Specialist (PDFs)"
+    b2b: "Document Specialist ( PDFs )",
+    b2c: "Document Specialist ( PDFs )"
   },
   stilettoBadge: {
     b2b: "DOCUMENTS",
@@ -216,8 +216,8 @@ export const ARSENAL_COPY = {
     b2c: "RAPIER"
   },
   rapierSubtitle: {
-    b2b: "Text Specialist (Word Docs & Text)",
-    b2c: "Text Specialist (Word Docs & Text)"
+    b2b: "Text Specialist ( Word Docs & Text )",
+    b2c: "Text Specialist ( Word Docs & Text )"
   },
   rapierBadge: {
     b2b: "TEXT",
@@ -234,8 +234,8 @@ export const ARSENAL_COPY = {
     b2c: "MACHETE"
   },
   macheteSubtitle: {
-    b2b: "Archive Specialist (Compressed & Legacy)",
-    b2c: "Archive Specialist (Compressed & Legacy)"
+    b2b: "Archive Specialist ( Compressed & Legacy )",
+    b2c: "Archive Specialist ( Compressed & Legacy )"
   },
   macheteBadge: {
     b2b: "ARCHIVES",
