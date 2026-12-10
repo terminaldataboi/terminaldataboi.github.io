@@ -2,7 +2,7 @@
 
 Persistent source of truth for the landing-page work stream. Synced with the registry at
 `/vault/20_Terminal_Data/Tasks/registry.json` (series `task-github-landing-page` + `-01`…`-13`).
-Last reconciled: 2026-12-10 (-11 parked / -12 completed).
+Last reconciled: 2026-12-10 (-11 parked; -12, -13 completed).
 
 ## Open items (registry-mapped)
 
@@ -10,9 +10,8 @@ Last reconciled: 2026-12-10 (-11 parked / -12 completed).
 |---|---|---|
 | `task-github-landing-page-04` | Pricing details refinement — replace boilerplate tiers (Starter $149 / Family Archive $349 / Legacy Vault Custom) with owner-supplied pricing/tiers/copy, both b2c + b2b modes | **PARKED** — requires owner-supplied content (searched repo/plans/references 2026-12-10: none exists). Owner held 2026-12-10: "hold off on the pricing for now". Do not start without owner content. |
 | `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants — distinct products/values per audience mode, wired to the audience toggle | **PARKED** — 2026-12-10 owner ruling (prose; clarify form timed out): parked alongside `-04`; no owner-supplied per-mode pricing content exists. Unblocks only on owner-supplied b2c/b2b tier content. `-12` takes its place in the queue. |
-| `task-github-landing-page-13` | Add specialist icons to the Arsenal instrument matrix — existing brand icons (`References/BRAND_GUIDE/PNG/`, all 8 tools) → web-optimized assets; **owner SVG delivery preferred** (offered 2026-12-10) | **OPEN** — registered + corrected 2026-12-10 per owner direction (task 3 of new-task batch). |
 
-No other open work items — the remaining series tasks (-01, -02, -03, -05…-10, -12) are completed (see Status below).
+No other open work items — the remaining series tasks (-01, -02, -03, -05…-10, -12, -13) are completed (see Status below).
 
 ## On hold (indefinite)
 
@@ -56,7 +55,7 @@ established dark-card treatment in both themes.
 | `task-github-landing-page-10` | Fix undefined `--accent-tan` (CTA invisible, light theme) | completed | 2026-12-10 | `320a07c` |
 | `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants | unprocessed — parked | — | PARKED 2026-12-10 per owner ruling; ties to `-04` content gate |
 | `task-github-landing-page-12` | Remove Scanlines + Replay buttons (both pages) | completed | 2026-12-10 | `7f61766`; overlay effect stays; not pushed |
-| `task-github-landing-page-13` | Add specialist icons to Arsenal instrument matrix | unprocessed — open | — | registered + corrected 2026-12-10; brand PNGs exist; owner SVG preferred |
+| `task-github-landing-page-13` | Add specialist icons to Arsenal instrument matrix | completed | 2026-12-10 | `9cb85b2`; 8 icons + cream label plates, both themes; not pushed |
 
-Parent: `task-github-landing-page` (active — closes when `-04`/`-11`/`-13` resolve or are ruled out).
-Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10,12}_resolution.md`.
+Parent: `task-github-landing-page` (active — closes when `-04`/`-11` resolve or are ruled out).
+Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10,12,13}_resolution.md`.
