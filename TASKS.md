@@ -9,8 +9,9 @@ Last reconciled: 2026-12-10 (task-github-landing-page-05).
 | Registry task | Item | State |
 |---|---|---|
 | `task-github-landing-page-04` | Pricing details refinement — replace boilerplate tiers (Starter $149 / Family Archive $349 / Legacy Vault Custom) with owner-supplied pricing/tiers/copy, both b2c + b2b modes | **PARKED** — requires owner-supplied content (searched repo/plans/references 2026-12-10: none exists). Owner held 2026-12-10: "hold off on the pricing for now". Do not start without owner content. |
+| `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants — distinct products/values per audience mode, wired to the audience toggle | **OPEN** — registered 2026-12-10 per owner direction; content owner-supplied (same gate as `-04`); structural split vs content refinement land together. |
 
-No other open work items — all remaining series tasks are completed (see Status below).
+No other open work items — the remaining series tasks (-01, -02, -03, -05…-10) are completed (see Status below).
 
 ## On hold (indefinite)
 
@@ -52,6 +53,7 @@ established dark-card treatment in both themes.
 | `task-github-landing-page-08` | Open Graph / social meta tags + og-image | completed | 2026-12-10 | `adafaca` |
 | `task-github-landing-page-09` | Code hygiene sweep | completed | 2026-12-10 | `bcdd914` |
 | `task-github-landing-page-10` | Fix undefined `--accent-tan` (CTA invisible, light theme) | completed | 2026-12-10 | `320a07c` |
+| `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants | unprocessed — open | — | registered 2026-12-10; owner content gate (ties to `-04`) |
 
-Parent: `task-github-landing-page` (active — closes when `-04` resolves or is ruled out).
-Resolution docs: `references/task-github-landing-page-{01,07,08,09,10}_resolution.md`.
+Parent: `task-github-landing-page` (active — closes when `-04`/`-11` resolve or are ruled out).
+Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10}_resolution.md`.
