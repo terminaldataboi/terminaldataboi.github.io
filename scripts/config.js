@@ -276,7 +276,7 @@ export const COPY = {
   },
   card1Body: {
     b2b: "Merge years of loose external drives, SD cards, and legacy workstations into a single, deduplicated, human-readable directory hierarchy.",
-    b2c: "Gather years of loose hard drives, thumb drives, and memory cards into one clean, easy-to-browse folder system—with all duplicate files removed."
+    b2c: "Gather years of loose hard drives, thumb drives, and memory cards into one clean, easy-to-browse folder system-with all duplicate files removed."
   },
   card2Title: {
     b2b: "Media & Record Indexing",
@@ -291,8 +291,8 @@ export const COPY = {
     b2c: "Private Home Backups"
   },
   card3Body: {
-    b2b: "On-premise, air-gapped backup architectures engineered for multi-decade durability—zero recurring cloud fees or third-party exposure.",
-    b2c: "Set up a reliable, physical backup system right in your home that lasts for decades—with zero monthly cloud subscriptions or privacy leaks."
+    b2b: "On-premise, air-gapped backup architectures engineered for multi-decade durability-zero recurring cloud fees or third-party exposure.",
+    b2c: "Set up a reliable, physical backup system right in your home that lasts for decades-with zero monthly cloud subscriptions or privacy leaks."
   },
   ctaEyebrow: {
     b2b: "INITIAL DIAGNOSTIC // NO OBLIGATION",
@@ -337,8 +337,8 @@ export const COPY = {
     b2c: "Tell us about it"
   },
   cfMsgPh: {
-    b2b: "Drive count, formats, volumes, timeline—whatever helps",
-    b2c: "Drives, laptops, photo counts—anything that helps"
+    b2b: "Drive count, formats, volumes, timeline-whatever helps",
+    b2c: "Drives, laptops, photo counts-anything that helps"
   },
   cfSubmit: {
     b2b: "Compose Email via My Mail App",
@@ -387,8 +387,8 @@ export const COPY = {
     b2c: "Is my data safe during the process?"
   },
   faqA2: {
-    b2b: "Chain of custody: we work on physical copies only — originals are never modified. All processing happens in our Boise facility, air-gapped, with zero cloud connectivity.",
-    b2c: "Absolutely. We work on physical copies only — your original drives are never modified. All work happens in our Boise-based facility with zero cloud connectivity."
+    b2b: "Chain of custody: we work on physical copies only - originals are never modified. All processing happens in our Boise facility, air-gapped, with zero cloud connectivity.",
+    b2c: "Absolutely. We work on physical copies only - your original drives are never modified. All work happens in our Boise-based facility with zero cloud connectivity."
   },
   faqQ3: {
     b2b: "What if a drive won't spin up?",
@@ -403,8 +403,8 @@ export const COPY = {
     b2c: "Do you offer ongoing backup services?"
   },
   faqA4: {
-    b2b: "Yes. Post-rescue, we implement scheduled backups on physical media rotation — on-premise, no cloud, no recurring subscriptions.",
-    b2c: "Yes. After the initial rescue, we can set up automated backup schedules using physical media rotation — no cloud, no subscriptions."
+    b2b: "Yes. Post-rescue, we implement scheduled backups on physical media rotation - on-premise, no cloud, no recurring subscriptions.",
+    b2c: "Yes. After the initial rescue, we can set up automated backup schedules using physical media rotation - no cloud, no subscriptions."
   },
   faqQ5: {
     b2b: "How is pricing determined?",
@@ -423,7 +423,7 @@ export const COPY = {
     b2c: "Simple, Transparent Pricing"
   },
   tier1Desc: {
-    b2b: "1-2 drives, up to 2TB — workstation or small-office scope",
+    b2b: "1-2 drives, up to 2TB - workstation or small-office scope",
     b2c: "1-2 drives, up to 2TB of data"
   },
   tier1F1: {
@@ -443,7 +443,7 @@ export const COPY = {
     b2c: "Free 30-min checkup"
   },
   tier2Desc: {
-    b2b: "3-5 drives, up to 10TB — studio or department scope",
+    b2b: "3-5 drives, up to 10TB - studio or department scope",
     b2c: "3-5 drives, up to 10TB of data"
   },
   tier2F1: {

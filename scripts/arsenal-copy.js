@@ -67,8 +67,8 @@ export const ARSENAL_COPY = {
     b2c: "Mandatory cloud uploads and third-party API exposure by design."
   },
   customPrivacy: {
-    b2b: "100% air-gapped local execution—zero bytes leave your hardware.",
-    b2c: "100% air-gapped local execution—zero bytes leave your hardware."
+    b2b: "100% air-gapped local execution-zero bytes leave your hardware.",
+    b2c: "100% air-gapped local execution-zero bytes leave your hardware."
   },
   saasLongevity: {
     b2b: "Recurring subscriptions, deprecated APIs, and vendor lock-in.",
@@ -88,8 +88,8 @@ export const ARSENAL_COPY = {
     b2c: "Community forums, AI chatbots, and ticket queues with no real human accountability."
   },
   customSupport: {
-    b2b: "Direct human support from the engineers who built your toolchain—Boise-based, phone-callable, no ticket queues.",
-    b2c: "Direct human support from the team that built your tools—Boise-based, phone-callable."
+    b2b: "Direct human support from the engineers who built your toolchain-Boise-based, phone-callable, no ticket queues.",
+    b2c: "Direct human support from the team that built your tools-Boise-based, phone-callable."
   },
 
   // Section 02 — Instrument Suite
