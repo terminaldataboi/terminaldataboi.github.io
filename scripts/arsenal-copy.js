@@ -17,8 +17,8 @@ export const ARSENAL_COPY = {
   },
   // Hero Lead
   arsenalLead: {
-    b2b: "Commercial SaaS platforms wrap basic file operations in bloated interfaces, recurring fees, and third-party exposure. Terminal Data engineers proprietary, zero-dependency command-line utilities that execute directly against your local filesystem—delivering deterministic speed and verifiable integrity.",
-    b2c: "Off-the-shelf apps are designed for convenience, not care—often compressing your photos, locking your files into proprietary formats, or uploading them to corporate servers. We build our own precision tools from scratch to sort, clean, and protect your personal archives safely on your own hardware."
+    b2b: "Commercial SaaS platforms wrap basic file operations in bloated interfaces, recurring fees, and third-party exposure. Terminal Data engineers proprietary, zero-dependency command-line utilities that execute directly against your local filesystem-delivering deterministic speed and verifiable integrity.",
+    b2c: "Off-the-shelf apps are designed for convenience, not care-often compressing your photos, locking your files into proprietary formats, or uploading them to corporate servers. We build our own precision tools from scratch to sort, clean, and protect your personal archives safely on your own hardware."
   },
 
   // Section 01 — Comparison Matrix
