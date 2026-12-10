@@ -173,15 +173,15 @@ body.dark-mode .instrument-card:hover {
 }
 
 body.dark-mode .instrument-name {
-  color: var(--bg-canvas);
+  color: var(--ink-black);
 }
 
 body.dark-mode .instrument-subtitle {
-  color: var(--bg-canvas);
+  color: var(--ink-black);
 }
 
 body.dark-mode .instrument-desc {
-  color: var(--bg-canvas);
+  color: var(--ink-black);
 }
 
 .instrument-index {

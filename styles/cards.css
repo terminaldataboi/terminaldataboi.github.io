@@ -70,6 +70,15 @@ body.dark-mode .accent-tan {
   color: var(--bg-canvas);
 }
 
+/* Base text color for card body (owner-approved contrast fix 2026-12-10):
+   cards are dark slate in BOTH themes; without a base rule, light mode
+   inherited --ink-black (near-black) = 2.0:1. --bg-canvas is cream in
+   light; the body.dark-mode override below (--ink-black = cream in dark)
+   keeps dark mode correct. */
+.card p {
+  color: var(--bg-canvas);
+}
+
 body.dark-mode .card {
   background: var(--surface-card);
   border: 1px solid rgba(232, 228, 223, 0.12);
@@ -77,7 +86,7 @@ body.dark-mode .card {
 }
 
 body.dark-mode .card h3 {
-  color: var(--bg-canvas);
+  color: var(--ink-black);
 }
 
 body.dark-mode .card p {
