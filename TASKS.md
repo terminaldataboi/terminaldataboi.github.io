@@ -2,7 +2,7 @@
 
 Persistent source of truth for the landing-page work stream. Synced with the registry at
 `/vault/20_Terminal_Data/Tasks/registry.json` (series `task-github-landing-page` + `-01`…`-13`).
-Last reconciled: 2026-12-10 (-11 parked; -12, -13 completed).
+Last reconciled: 2026-12-10 (-11 parked; -12, -13 completed + post-close amendments `ddcb5f2`).
 
 ## Open items (registry-mapped)
 
@@ -54,8 +54,8 @@ established dark-card treatment in both themes.
 | `task-github-landing-page-09` | Code hygiene sweep | completed | 2026-12-10 | `bcdd914` |
 | `task-github-landing-page-10` | Fix undefined `--accent-tan` (CTA invisible, light theme) | completed | 2026-12-10 | `320a07c` |
 | `task-github-landing-page-11` | Split pricing matrix into B2B & B2C variants | unprocessed — parked | — | PARKED 2026-12-10 per owner ruling; ties to `-04` content gate |
-| `task-github-landing-page-12` | Remove Scanlines + Replay buttons (both pages) | completed | 2026-12-10 | `7f61766`; overlay effect stays; not pushed |
-| `task-github-landing-page-13` | Add specialist icons to Arsenal instrument matrix | completed | 2026-12-10 | `9cb85b2`; 8 icons + cream label plates, both themes; not pushed |
+| `task-github-landing-page-12` | Remove Scanlines + Replay buttons (both pages) | completed | 2026-12-10 | `7f61766`; AMENDED `ddcb5f2`: scanlines OFF by default, no toggle; not pushed |
+| `task-github-landing-page-13` | Add specialist icons to Arsenal instrument matrix | completed | 2026-12-10 | `9cb85b2`; AMENDED `ddcb5f2`: icons overlay slate directly (plate removed); not pushed |
 
 Parent: `task-github-landing-page` (active — closes when `-04`/`-11` resolve or are ruled out).
 Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10,12,13}_resolution.md`.
