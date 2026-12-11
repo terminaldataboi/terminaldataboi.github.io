@@ -59,3 +59,26 @@ established dark-card treatment in both themes.
 
 Parent: `task-github-landing-page` (active — closes when `-04`/`-11` resolve or are ruled out).
 Resolution docs: `references/task-github-landing-page-{01,05,07,08,09,10,12,13}_resolution.md`.
+
+## Ad-hoc — owner-led copy review (2026-12-11)
+
+Section-by-section copy review of both pages, owner-directed; no registry task. Rulings logged in
+`references/copy_review_2026-12-11.md` (untracked per references convention). Commit: see git log
+("copy review 2026-12-11").
+
+- **Top bar (both pages):** theme button `Dark CRT`/`Light Studio` → `Dark Mode`/`Light Mode`; audience
+  toggle `B2C`/`B2B` → `Personal`/`Business`. CRT flavor strings (theme/audience toasts, boot telemetry)
+  kept as-is per owner ruling ("Keep as is").
+- **index FAQ:** turnaround facts updated (1-2 business days; large arrays 5+ business days); custody copy
+  now "cloned data only" + work happens "at our office, or at yours" — B2C + B2B mirrors in B2B register.
+- **index capabilities:** new MODULE_04 card — `Architecture Planning` / `Data Architecture Consulting`.
+- **index new section:** `03 // BRING IT HOME` (B2B title: `Decouple Your Archive From Cloud Rent`) between
+  FAQ and CTA; pricing label renumbered to `04` (dormant copy; section stays hidden — `-04`/`-11` gates unchanged).
+- **arsenal new section:** `03 // TWO WAYS TO RUN IT` / `03 // EXECUTION MODES` — deterministic core +
+  optional local AI analysis layer ("AI advises; pipeline executes; no AI operation modifies a file")
+  between Instruments and Safety; safety renumbered to `04 // SAFETY PROTOCOL`.
+- Hyphen-as-dash copy (`system-with`, `decades-with`, `durability-zero`) left as-is per owner
+  ("Use it for now. I'll correct it if it looks bad").
+- Verified: `parity-check.mjs` OK (58 + 69 keys); Playwright 36/36 assertions both pages both modes,
+  zero console/page errors; em-dash render checks clean (H1s in nokiafc22, cfStatus in --mono);
+  no CSS changes → no cache-bust bump.

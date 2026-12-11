@@ -246,10 +246,24 @@ export const ARSENAL_COPY = {
     b2c: "Cleans up chaotic nested zip files and purges hidden junk files across old backups."
   },
 
-  // Section 03 — Safety Protocol
+  // Section 03 — Execution Modes (copy review 2026-12-11, owner-approved)
+  modesLabel: {
+    b2b: "03 // EXECUTION MODES",
+    b2c: "03 // TWO WAYS TO RUN IT"
+  },
+  modesTitle: {
+    b2b: "Deterministic Core, Optional Local AI Layer",
+    b2c: "Precise by Design. Smart When You Want It."
+  },
+  modesBody: {
+    b2b: "The default contract is fully programmatic execution: reproducible, checksum-verified, auditable end to end. For analytical workloads, an optional AI layer runs entirely on local infrastructure - semantic content understanding, near-duplicate detection, and pattern discovery across your archive. The AI layer advises; the deterministic pipeline acts. Inference never leaves your hardware, and no AI operation modifies a file directly.",
+    b2c: "Every job runs on the deterministic pipeline first: same inputs, same outputs, every move logged and verifiable. When you want deeper insight, we can layer local AI on top for analysis - spotting look-alike duplicates that hashes miss, understanding what is actually in your photos and documents, and surfacing patterns across your archive. The AI reads and recommends; the pipeline executes. Your files never change without a verified, logged operation."
+  },
+
+  // Section 04 — Safety Protocol
   section03Label: {
-    b2b: "03 // SAFETY PROTOCOL",
-    b2c: "03 // SAFETY PROTOCOL"
+    b2b: "04 // SAFETY PROTOCOL",
+    b2c: "04 // SAFETY PROTOCOL"
   },
   section03Title: {
     b2b: "Three Non-Negotiable Engineering Rules",

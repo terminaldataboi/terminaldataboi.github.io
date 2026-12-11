@@ -294,6 +294,27 @@ export const COPY = {
     b2b: "On-premise, air-gapped backup architectures engineered for multi-decade durability-zero recurring cloud fees or third-party exposure.",
     b2c: "Set up a reliable, physical backup system right in your home that lasts for decades-with zero monthly cloud subscriptions or privacy leaks."
   },
+  card4Title: {
+    b2b: "Data Architecture Consulting",
+    b2c: "Architecture Planning"
+  },
+  card4Body: {
+    b2b: "Custom architecture planning. We assess your current storage footprint and design a sustainable system around your specific needs, built without off-the-shelf constraints.",
+    b2c: "Every collection is different. We design a sustainable data system around your specific needs, organized to fit how you actually work, not a one-size-fits-all template."
+  },
+  // Bring It Home section (copy review 2026-12-11, owner-approved)
+  homeLabel: {
+    b2b: "03 // BRING IT HOME",
+    b2c: "03 // BRING IT HOME"
+  },
+  homeTitle: {
+    b2b: "Decouple Your Archive From Cloud Rent",
+    b2c: "Your Memories Deserve a Shelf, Not a Subscription"
+  },
+  homeBody: {
+    b2b: "SaaS storage monetizes ongoing access to your data, and revokes it the moment you stop paying. We extract full-fidelity copies from your cloud platforms, consolidate them onto on-premise media, and hand you a subscription-free archive your organization controls end to end.",
+    b2c: "Cloud storage rents you access to your own life. We help you download everything - photos, videos, documents - out of iCloud, Google Photos, Dropbox, and OneDrive, organize it onto physical drives you actually own, and retire the monthly bills for good. No subscriptions. No lock-in. No surprise price hikes."
+  },
   ctaEyebrow: {
     b2b: "INITIAL DIAGNOSTIC // NO OBLIGATION",
     b2c: "FREE CONSULTATION // NO PRESSURE"
@@ -379,16 +400,16 @@ export const COPY = {
     b2c: "How long does a typical drive rescue take?"
   },
   faqA1: {
-    b2b: "Standard jobs process within 3-5 business days; large arrays ( 10+ drives ) run 1-2 weeks. You receive a committed timeline during the initial diagnostic.",
-    b2c: "Most drives are processed within 3-5 business days. Large arrays ( 10+ drives ) may take 1-2 weeks. We'll give you a timeline during your free checkup."
+    b2b: "Standard jobs process within 1-2 business days; large arrays ( 10+ drives ) run 5+ business days. You receive a committed timeline during the initial diagnostic.",
+    b2c: "Most drives are processed within 1-2 business days. Large arrays ( 10+ drives ) may take 5+ business days. We'll give you a timeline during your free checkup."
   },
   faqQ2: {
     b2b: "What safeguards apply while our data is in your custody?",
     b2c: "Is my data safe during the process?"
   },
   faqA2: {
-    b2b: "Chain of custody: we work on physical copies only - originals are never modified. All processing happens in our Boise facility, air-gapped, with zero cloud connectivity.",
-    b2c: "Absolutely. We work on physical copies only - your original drives are never modified. All work happens in our Boise-based facility with zero cloud connectivity."
+    b2b: "Chain of custody: we work on cloned data only - originals are never modified. All processing happens at our office or at your site, air-gapped, with zero cloud connectivity.",
+    b2c: "Absolutely. We work on cloned data only - your original drives are never modified. All work happens at our office, or at yours with zero cloud connectivity."
   },
   faqQ3: {
     b2b: "What if a drive won't spin up?",
@@ -415,8 +436,8 @@ export const COPY = {
     b2c: "Pricing depends on drive count, data volume, and complexity. Your free 30-minute checkup includes a detailed estimate with no obligation."
   },
   pricingLabel: {
-    b2b: "03 // ENGAGEMENT & PRICING",
-    b2c: "03 // PRICING"
+    b2b: "04 // ENGAGEMENT & PRICING",
+    b2c: "04 // PRICING"
   },
   pricingTitle: {
     b2b: "Transparent, Scope-Based Pricing",

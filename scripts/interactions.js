@@ -30,7 +30,7 @@ function showToast(msg) {
 // Audience Mode Toggle — B2B / B2C Copy Swapping
 // ===========================================================================
 
-const MODE_LABELS = { b2b: "B2B", b2c: "B2C" };
+const MODE_LABELS = { b2b: "Business", b2c: "Personal" };
 const MODE_TOAST = { b2b: "Business ( B2B ) mode", b2c: "Personal ( B2C ) mode" };
 
 function swapCopy() {
@@ -118,13 +118,13 @@ export function initInteractions() {
     isDarkMode = true;
     document.body.classList.add("dark-mode");
   }
-  btnTheme.textContent = isDarkMode ? "Light Studio" : "Dark CRT";
+  btnTheme.textContent = isDarkMode ? "Light Mode" : "Dark Mode";
   btnTheme.setAttribute("aria-pressed", String(isDarkMode));
   if (isDarkMode) applyThemeColors();
   btnTheme.addEventListener("click", () => {
     isDarkMode = !isDarkMode;
     document.body.classList.toggle("dark-mode", isDarkMode);
-    btnTheme.textContent = isDarkMode ? "Light Studio" : "Dark CRT";
+    btnTheme.textContent = isDarkMode ? "Light Mode" : "Dark Mode";
     btnTheme.setAttribute("aria-pressed", String(isDarkMode));
     saveTheme(isDarkMode);
     applyThemeColors();
